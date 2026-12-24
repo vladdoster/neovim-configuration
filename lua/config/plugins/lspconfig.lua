@@ -102,7 +102,7 @@ return {
 
           -- Fuzzy find all the symbols in your current document.
           --  Symbols are things like variables, functions, types, etc.
-          -- Python adds imports, which basedpyright leaves out of its document symbols.
+          -- Python adds imports, which ty leaves out of its document symbols.
           local document_symbols = vim.bo[event.buf].filetype == 'python'
               and require('config.python_symbols').document_symbols
             or require('telescope.builtin').lsp_document_symbols
@@ -186,25 +186,33 @@ return {
       local servers = {
         -- clangd = {},
         -- gopls = {},
-        basedpyright = {
-          -- Start only inside a project; loose .py files get no LSP.
-          workspace_required = true,
-          -- basedpyright finds <root>/.venv itself; also use an activated venv or <root>/venv.
-          before_init = function(_, config)
-            for _, venv in ipairs({ vim.env.VIRTUAL_ENV or '', config.root_dir .. '/venv' }) do
-              local python = venv .. '/bin/python'
-              if venv ~= '' and vim.uv.fs_stat(python) then
-                config.settings.python = vim.tbl_extend('force', config.settings.python or {}, { pythonPath = python })
-                return
-              end
-            end
+        ty = {
+          -- A loose file uses its own folder. Without a root, ty scans the working directory, which can be $HOME.
+          root_dir = function(bufnr, on_dir)
+            local file = vim.api.nvim_buf_get_name(bufnr)
+            if file == '' then return end
+            on_dir(vim.fs.root(bufnr, vim.lsp.config.ty.root_markers) or vim.fs.dirname(file))
           end,
-          -- Ruff organizes imports; this turns off the duplicate basedpyright action.
-          settings = { basedpyright = { disableOrganizeImports = true } },
+          -- ty looks for .venv only in its root, and fails if $VIRTUAL_ENV is stale. In a uv workspace the root
+          -- is a member folder, so send the activated venv, or else the nearest one up to the Git root.
+          before_init = function(_, config)
+            local python = vim.env.VIRTUAL_ENV and vim.env.VIRTUAL_ENV .. '/bin/python'
+            if not (python and vim.uv.fs_stat(python)) then
+              python = vim.fs.find({ 'venv/bin/python', '.venv/bin/python' }, {
+                path = config.root_dir,
+                upward = true,
+                stop = vim.fs.dirname(vim.fs.root(config.root_dir, '.git') or config.root_dir),
+                type = 'file',
+                follow = true,
+              })[1]
+            end
+            if python then config.settings.ty = { configuration = { environment = { python = python } } } end
+          end,
+          settings = {}, -- filled by before_init
         },
         ruff = {
           workspace_required = true,
-          -- basedpyright gives the full hover; Ruff hover only explains noqa codes.
+          -- ty gives the full hover; Ruff hover only explains noqa codes.
           on_attach = function(client) client.server_capabilities.hoverProvider = false end,
         },
         -- rust_analyzer = {},
