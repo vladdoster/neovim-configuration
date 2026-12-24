@@ -44,7 +44,7 @@ return {
       hijack_netrw_behavior = 'open_current',
       filtered_items = {
         -- Stay hidden even when `visible` is toggled on.
-        never_show = { '.DS_Store', '.ruff_cache', 'superpowers' },
+        never_show = { '.DS_Store', '.pytest_cache', '.ruff_cache', 'superpowers' },
         -- Names with `cache` that start or end with `__`, for example `__pycache__`.
         never_show_by_pattern = { '__*cache*', '*cache*__' },
       },
