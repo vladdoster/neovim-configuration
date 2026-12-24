@@ -1,4 +1,4 @@
--- Python document symbols: basedpyright never lists imports, so treesitter adds them.
+-- Python document symbols: ty never lists imports, so treesitter adds them.
 local M = {}
 
 local import_query = [[
