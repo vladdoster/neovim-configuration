@@ -1,3 +1,16 @@
+# [7.13.0](https://github.com/vladdoster/neovim-configuration/compare/v7.12.0...v7.13.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **blink-cmp:** wrap selection from the top ([a595c44](https://github.com/vladdoster/neovim-configuration/commit/a595c440c88fbfa2736817f66027301ba88fea04))
+
+
+### Features
+
+* **lsp:** replace basedpyright with ty ([ed60f8d](https://github.com/vladdoster/neovim-configuration/commit/ed60f8d93c107d50790d45151a53db44d6ff14bc))
+* **neo-tree:** hide .pytest_cache ([209f53e](https://github.com/vladdoster/neovim-configuration/commit/209f53e9572ec70a2be600d56c01ec4a42d790cc))
+
 # [7.12.0](https://github.com/vladdoster/neovim-configuration/compare/v7.11.0...v7.12.0) (2026-11-07)
 
 
