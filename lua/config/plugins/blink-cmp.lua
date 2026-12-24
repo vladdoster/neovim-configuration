@@ -117,7 +117,7 @@ return {
         } or nil,
       },
       completion = {
-        list = { selection = { preselect = false }, cycle = { from_top = false } },
+        list = { selection = { preselect = false } },
         -- Press <C-d> to show or hide the documentation.
         documentation = { auto_show = false, auto_show_delay_ms = 500 },
       },
