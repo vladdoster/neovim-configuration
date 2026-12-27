@@ -20,8 +20,19 @@ return {
         'query',
         'vim',
         'vimdoc',
+        'zsh',
       }
       local ts = require('nvim-treesitter')
+
+      -- Patched zsh grammar; machines without the clone build the upstream one.
+      local zsh_grammar = vim.fs.normalize('~/code/tree-sitter-zsh')
+      if vim.uv.fs_stat(zsh_grammar) then
+        vim.api.nvim_create_autocmd('User', {
+          pattern = 'TSUpdate',
+          callback = function() require('nvim-treesitter.parsers').zsh.install_info = { path = zsh_grammar } end,
+        })
+      end
+
       local function install_missing()
         local installed = ts.get_installed('parsers')
         local missing = vim.tbl_filter(
