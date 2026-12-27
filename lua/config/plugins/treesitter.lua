@@ -24,7 +24,10 @@ return {
       local ts = require('nvim-treesitter')
       local function install_missing()
         local installed = ts.get_installed('parsers')
-        local missing = vim.tbl_filter(function(lang) return not vim.list_contains(installed, lang) end, ensure_installed)
+        local missing = vim.tbl_filter(
+          function(lang) return not vim.list_contains(installed, lang) end,
+          ensure_installed
+        )
         if #missing > 0 then ts.install(missing) end
       end
 
@@ -33,9 +36,11 @@ return {
         install_missing()
       else
         local registry = require('mason-registry')
-        registry.refresh(function()
-          registry.get_package('tree-sitter-cli'):install():once('closed', vim.schedule_wrap(install_missing))
-        end)
+        registry.refresh(
+          function()
+            registry.get_package('tree-sitter-cli'):install():once('closed', vim.schedule_wrap(install_missing))
+          end
+        )
       end
 
       -- Attach to every filetype whose parser loads, so parsers beyond `ensure_installed` work too.
