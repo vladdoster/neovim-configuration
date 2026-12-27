@@ -14,7 +14,6 @@ return {
     --- @type blink.cmp.Config
     opts = {
       keymap = {
-        preset = 'default',
         -- Cycle to the next item if the menu is open, else jump to the next snippet placeholder,
         -- else show the menu and insert the first item after a word.
         ['<Tab>'] = {
@@ -53,9 +52,6 @@ return {
         },
       },
       appearance = {
-        -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
-        -- Adjusts spacing to ensure icons are aligned
-        nerd_font_variant = 'mono',
         -- Without a Nerd Font, show short text labels in place of the kind icons.
         kind_icons = not vim.g.have_nerd_font and {
           Text = 'Txt',
@@ -90,13 +86,8 @@ return {
           TypeParameter = 'TPar',
         } or nil,
       },
-      completion = {
-        list = { selection = { preselect = false } },
-        -- Press <C-d> to show or hide the documentation.
-        documentation = { auto_show = false, auto_show_delay_ms = 500 },
-      },
+      completion = { list = { selection = { preselect = false } } },
       sources = {
-        default = { 'lsp', 'path', 'snippets', 'buffer' },
         -- lazydev only serves Lua buffers, so blink loads it on demand there.
         per_filetype = { lua = { inherit_defaults = true, 'lazydev' } },
         providers = {
