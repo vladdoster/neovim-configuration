@@ -29,17 +29,11 @@ return {
         --  All the info you're looking for is in `:help telescope.setup()`
         --
         defaults = {
-          vimgrep_arguments = {
-            'rg',
-            '--color=never',
-            '--no-heading',
-            '--with-filename',
-            '--line-number',
-            '--column',
-            '--smart-case',
-            '--hidden', -- This flag forces ripgrep to search hidden files
-            '--glob=!**/.git/*', -- Skip the .git directory
-          },
+          -- search hidden files, skip `.git`
+          vimgrep_arguments = vim.list_extend(
+            vim.deepcopy(require('telescope.config').values.vimgrep_arguments),
+            { '--hidden', '--glob=!**/.git/*' }
+          ),
           layout_config = { prompt_position = 'top' },
           mappings = {
             i = {
