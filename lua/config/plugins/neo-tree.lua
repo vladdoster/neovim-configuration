@@ -36,7 +36,7 @@ return {
     default_component_configs = vim.tbl_extend(
       'force',
       { name = { trailing_slash = true } },
-      ascii_components
+      vim.g.have_nerd_font and {} or ascii_components
     ),
     window = { width = 25, mappings = { ['l'] = 'open', ['h'] = 'close_node' } },
     filesystem = {
