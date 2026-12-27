@@ -12,19 +12,18 @@ help: ## Display all Makfile targets
 	| sort \
 	| awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-10s\033[0m %s\n", $$1, $$2}'
 
-clean: ## Remove installed plugins & packer artifacts
-	$(SHELL) -c 'print -f "==> %s\n" ~/.local/*/nvim(/N)'
-	$(SHELL) -c 'rm -rf ~/.local/s[ht]*/nvim(N)'
+clean: ## Remove installed plugins
+	rm -rf ~/.local/share/nvim/lazy
 	echo "${log} cleaned neovim"
 
 format: ## Run Stylua formatter
 	stylua --verbose .
 
-update: | clean ## Run clean target, pull git changes, and re-install plugins
+update: ## Pull git changes and sync plugins
 	echo "${log} pulling upstream" && \
 	git pull --autostash --quiet && \
 	echo "${log} installing plugins" && \
-	nvim --headless "+Lazy! sync" +qa
+	nvim "+lua require('lazy').sync()"
 
 targets-table:
 	printf "|Target|Descripton|\n|---|---|\n"
