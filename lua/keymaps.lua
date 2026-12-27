@@ -16,11 +16,12 @@ map('i', 'kk', '<Esc>', { desc = 'Exit insert mode' })
 
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
+--  See `:help vim.hl.hl_op()`
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-  callback = function() vim.hl.on_yank() end,
+  -- 0.12 has no `hl_op`, 0.13 deprecates `on_yank`
+  callback = function() (vim.hl.hl_op or vim.hl.on_yank)() end,
 })
 
 -- `<leader>ql`, not `<leader>q`: a bare mapping that is also the prefix of another
