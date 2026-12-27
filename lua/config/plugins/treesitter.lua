@@ -2,7 +2,17 @@ return {
   {
     'nvim-treesitter/nvim-treesitter',
     branch = 'main',
-    build = ':TSUpdate',
+    build = function()
+      local done, err, ok
+      require('nvim-treesitter').update(nil, { summary = true }):await(function(e, success)
+        done, err, ok = true, e, success
+      end)
+      -- yielding keeps lazy's task open until parsers compile
+      while not done do
+        coroutine.yield()
+      end
+      assert(ok, err or 'parser update failed')
+    end,
     lazy = false,
     -- Mason's setup puts its bin dir on PATH, where the `tree-sitter` CLI lives.
     dependencies = { 'mason-org/mason.nvim' },
