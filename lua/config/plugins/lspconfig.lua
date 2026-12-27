@@ -56,10 +56,13 @@ return {
 
       local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
 
-      -- When a client detaches, remove its reference highlights and the buffer's highlight autocmds.
+      -- Keep the highlight autocmds while another attached client still supports them.
       vim.api.nvim_create_autocmd('LspDetach', {
         group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
         callback = function(event)
+          for _, client in ipairs(vim.lsp.get_clients({ bufnr = event.buf, method = 'textDocument/documentHighlight' })) do
+            if client.id ~= event.data.client_id then return end
+          end
           vim.lsp.util.buf_clear_references(event.buf)
           vim.api.nvim_clear_autocmds({ group = highlight_augroup, buffer = event.buf })
         end,
