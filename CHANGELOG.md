@@ -1,3 +1,20 @@
+# [7.14.0](https://github.com/vladdoster/neovim-configuration/compare/v7.13.0...v7.14.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* **keymaps:** avoid deprecated on_yank ([fdc7263](https://github.com/vladdoster/neovim-configuration/commit/fdc72638883f8adcc259b7c304646f75c3bf7e97))
+* **keymaps:** silence move errors at buffer edges ([d099eac](https://github.com/vladdoster/neovim-configuration/commit/d099eac16802c7d45435289ff3715c0dd00c3b70))
+* **lsp:** keep highlights while a client remains ([e76fea3](https://github.com/vladdoster/neovim-configuration/commit/e76fea3d4c6eb7d897d4421686011c22717809d5))
+* **treesitter:** keep lazy build open until done ([5f14654](https://github.com/vladdoster/neovim-configuration/commit/5f146543f2693a3b6b96f3b554f52ffec966ee38))
+
+
+### Features
+
+* **conform:** remove format on save ([70b687c](https://github.com/vladdoster/neovim-configuration/commit/70b687c5c7283258f16415a2104846ee09aa0a15))
+* **neo-tree:** use Nerd Font icons if present ([0e10d88](https://github.com/vladdoster/neovim-configuration/commit/0e10d88da9735920a2ef070a98436ed7c48eb2c3))
+* **treesitter:** add zsh parser ([1e42483](https://github.com/vladdoster/neovim-configuration/commit/1e4248318eb96f2199e98f17951f1393880db934))
+
 # [7.13.0](https://github.com/vladdoster/neovim-configuration/compare/v7.12.0...v7.13.0) (2026-12-24)
 
 
