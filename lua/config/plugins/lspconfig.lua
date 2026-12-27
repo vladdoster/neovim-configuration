@@ -2,7 +2,7 @@
 return {
   {
     -- `lazydev` adds `require` module completion to blink.
-    -- emmylua_ls ignores the lazydev `Lua` settings. `servers.emmylua_ls` below sets the library.
+    -- It also sends emmylua_ls the Neovim runtime and LuaJIT.
     'folke/lazydev.nvim',
     ft = 'lua',
     opts = {},
@@ -235,16 +235,8 @@ return {
           settings = {
             emmylua = {
               completion = { callSnippet = true },
-              runtime = { version = 'LuaJIT' },
-              -- Send the Neovim runtime and the plugin `lua` folders as the library.
-              workspace = {
-                library = vim.list_extend(
-                  { vim.env.VIMRUNTIME .. '/lua' },
-                  vim.fn.globpath(vim.fn.stdpath('data') .. '/lazy', '*/lua', false, true)
-                ),
-              },
-              -- Uncomment to hide the noisy `missing-fields` warnings.
-              -- diagnostics = { disable = { 'missing-fields' } },
+              -- lazydev adds a plugin only on `require`, so list them all
+              workspace = { library = vim.fn.globpath(vim.fn.stdpath('data') .. '/lazy', '*/lua', false, true) },
             },
           },
         },
