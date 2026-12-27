@@ -31,8 +31,8 @@ map('n', '<leader>ql', function() vim.diagnostic.setloclist() end, { desc = 'Ope
 -- Move Lines; a count moves them that many lines
 map('n', '<A-j>', "<cmd>execute 'move .+' . v:count1<cr>==", { desc = 'Move line down' })
 map('n', '<A-k>', "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = 'Move line up' })
-map('i', '<A-j>', '<esc><cmd>m .+1<cr>==gi', { desc = 'Move line down' })
-map('i', '<A-k>', '<esc><cmd>m .-2<cr>==gi', { desc = 'Move line up' })
+map('i', '<A-j>', '<esc><cmd>silent! m .+1<cr>==gi', { desc = 'Move line down' })
+map('i', '<A-k>', '<esc><cmd>silent! m .-2<cr>==gi', { desc = 'Move line up' })
 map('x', '<A-j>', [[:<C-u>execute "'<,'>move '>+" . v:count1<cr>gv=gv]], { desc = 'Move selection down' })
 map('x', '<A-k>', [[:<C-u>execute "'<,'>move '<-" . (v:count1 + 1)<cr>gv=gv]], { desc = 'Move selection up' })
 
