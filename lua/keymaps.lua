@@ -1,12 +1,10 @@
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
-local keymap = vim.keymap
-
 local function map(mode, lhs, rhs, opts)
   opts = opts or {}
   opts.silent = opts.silent ~= false
-  keymap.set(mode, lhs, rhs, opts)
+  vim.keymap.set(mode, lhs, rhs, opts)
 end
 
 -- Clear search highlight, in both normal and insert mode
@@ -86,16 +84,13 @@ map('n', '<S-l>', '<cmd>bnext<cr>', { desc = 'Next buffer' })
 -- One shared shell. The horizontal and vertical toggles move it between layouts.
 -- State lives on the buffer, so re-sourcing this file keeps the running shell.
 local function shared_term_buf()
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.api.nvim_buf_is_loaded(buf) and vim.b[buf].shared_terminal then return buf end
-  end
+  return vim
+    .iter(vim.api.nvim_list_bufs())
+    :find(function(buf) return vim.api.nvim_buf_is_loaded(buf) and vim.b[buf].shared_terminal end)
 end
 
 local function win_in_tab(buf)
-  if not buf then return nil end
-  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-    if vim.api.nvim_win_get_buf(win) == buf then return win end
-  end
+  return vim.iter(vim.api.nvim_tabpage_list_wins(0)):find(function(win) return vim.api.nvim_win_get_buf(win) == buf end)
 end
 
 -- A nil layout hides an open terminal or reopens it in its last layout.
