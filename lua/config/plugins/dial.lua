@@ -1,3 +1,7 @@
+local function key(lhs, fn, mode)
+  return { lhs, function() return require('dial.map')[fn]() end, mode = mode, expr = true }
+end
+
 return {
   'monaqa/dial.nvim',
   config = function()
@@ -12,39 +16,11 @@ return {
     })
   end,
   keys = {
-    {
-      '<C-a>',
-      expr = true,
-      function() return require('dial.map').inc_normal() end,
-    },
-    {
-      '<C-x>',
-      expr = true,
-      function() return require('dial.map').dec_normal() end,
-    },
-    {
-      '<C-a>',
-      mode = 'x',
-      expr = true,
-      function() return require('dial.map').inc_visual() end,
-    },
-    {
-      '<C-x>',
-      mode = 'x',
-      expr = true,
-      function() return require('dial.map').dec_visual() end,
-    },
-    {
-      'g<C-a>',
-      mode = 'x',
-      expr = true,
-      function() return require('dial.map').inc_gvisual() end,
-    },
-    {
-      'g<C-x>',
-      mode = 'x',
-      expr = true,
-      function() return require('dial.map').dec_gvisual() end,
-    },
+    key('<C-a>', 'inc_normal'),
+    key('<C-x>', 'dec_normal'),
+    key('<C-a>', 'inc_visual', 'x'),
+    key('<C-x>', 'dec_visual', 'x'),
+    key('g<C-a>', 'inc_gvisual', 'x'),
+    key('g<C-x>', 'dec_gvisual', 'x'),
   },
 }
