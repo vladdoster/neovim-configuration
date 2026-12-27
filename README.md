@@ -15,16 +15,15 @@ git clone https://github.com/vladdoster/neovim-configuration ~/.config/nvim
 ```
 
 ```bash
-make clean
 nvim
 ```
 
 ## Makefile targets
 
-| Target        | Descripton                                                 |
-| ------------- | ---------------------------------------------------------- |
-| clean         | Remove installed plugins & packer artifacts                |
-| format        | Run Stylua formatter                                       |
-| help          | Display all Makfile targets                                |
-| update-readme | Update Make targets table in README                        |
-| update        | Run clean target, pull git changes, and re-install plugins |
+| Target        | Descripton                          |
+| ------------- | ----------------------------------- |
+| clean         | Remove installed plugins            |
+| format        | Run Stylua formatter                |
+| help          | Display all Makfile targets         |
+| update-readme | Update Make targets table in README |
+| update        | Pull git changes and sync plugins   |
