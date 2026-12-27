@@ -7,7 +7,7 @@ SHELL := $(shell command -v zsh 2> /dev/null)
 log=\e[32m==>\e[0m
 all: help
 
-help: ## Display all Makfile targets
+help: ## Display all Makefile targets
 	@grep -E '^.*[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	| sort \
 	| awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -26,12 +26,12 @@ update: ## Pull git changes and sync plugins
 	nvim "+lua require('lazy').sync()"
 
 targets-table:
-	printf "|Target|Descripton|\n|---|---|\n"
+	printf "|Target|Description|\n|---|---|\n"
 	grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	| sort \
 	| awk 'BEGIN {FS = ":.*?## "}; {printf "| %s| %s |\n", $$1, $$2}'
 
-update-readme: ## Update Make targets table in README
+update-readme: ## Update Makefile targets table in README
 	sed -i '' -e '/^|/d' README.md
 	make targets-table | uvx --with mdformat-gfm mdformat - >> README.md
 
